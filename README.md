@@ -1,27 +1,33 @@
 <div align="center">
 
-<br/>
+# ResumeIQ
 
-```
-██████╗ ███████╗███████╗██╗   ██╗███╗   ███╗███████╗    ██╗ ██████╗
-██╔══██╗██╔════╝██╔════╝██║   ██║████╗ ████║██╔════╝    ██║██╔═══██╗
-██████╔╝█████╗  ███████╗██║   ██║██╔████╔██║█████╗      ██║██║   ██║
-██╔══██╗██╔══╝  ╚════██║██║   ██║██║╚██╔╝██║██╔══╝      ██║██║▄▄ ██║
-██║  ██║███████╗███████║╚██████╔╝██║ ╚═╝ ██║███████╗    ██║╚██████╔╝
-╚═╝  ╚═╝╚══════╝╚══════╝ ╚═════╝ ╚═╝     ╚═╝╚══════╝    ╚═╝ ╚══▀▀═╝
-```
+### AI resume tailoring that rewrites your content for ATS — without changing your design.
 
-### The only AI resume tailoring platform that rewrites your content for ATS — without touching your design.
+<p>
+  <a href="YOUR_DEMO_URL" target="_blank">
+    <img src="YOUR_THUMBNAIL_URL" alt="ResumeIQ Demo" width="92%" />
+  </a>
+</p>
 
-<br/>
+<p>
+  <a href="YOUR_DEMO_URL" target="_blank">
+    <img src="https://img.shields.io/badge/Watch%20Live%20Demo-Click%20Here-111827?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch Live Demo" />
+  </a>
+  <a href="YOUR_DEMO_URL" target="_blank">
+    <img src="https://img.shields.io/badge/Open%20Product%20Demo-View%20Now-2563EB?style=for-the-badge&logo=google-drive&logoColor=white" alt="Open Product Demo" />
+  </a>
+</p>
 
-[![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.2.5-6DB33F?style=flat-square&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
-[![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![Next.js](https://img.shields.io/badge/Next.js-14-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
-[![Claude AI](https://img.shields.io/badge/Claude_Sonnet_4.6-AI_Engine-CC785C?style=flat-square)](https://anthropic.com)
-[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)](https://docker.com)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://postgresql.org)
-[![Supabase](https://img.shields.io/badge/Supabase-Storage-3ECF8E?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com)
+<p>
+  <img src="https://img.shields.io/badge/Spring%20Boot-3.2.5-6DB33F?style=flat-square&logo=springboot&logoColor=white" />
+  <img src="https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Next.js-14-000000?style=flat-square&logo=nextdotjs&logoColor=white" />
+  <img src="https://img.shields.io/badge/Claude_Sonnet_4.6-AI_Engine-CC785C?style=flat-square" />
+  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white" />
+  <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white" />
+  <img src="https://img.shields.io/badge/Supabase-Storage-3ECF8E?style=flat-square&logo=supabase&logoColor=white" />
+</p>
 
 </div>
 
@@ -29,27 +35,27 @@
 
 ## What is ResumeIQ?
 
-ResumeIQ is a production-ready, full-stack AI SaaS that solves a problem **no existing tool has solved** — automatically tailoring a user's resume for ATS systems **while preserving their original design completely intact**.
+ResumeIQ is a production-ready AI SaaS platform that tailors resumes for ATS systems while preserving the original document design.
 
-Every existing tool either gives suggestions (and leaves the work to the user) or rewrites the resume into a generic template (destroying the user's personal brand). ResumeIQ does neither. It extracts the design DNA from the DOCX file, rewrites the content using Claude AI, and reconstructs the document with 100% visual fidelity — in **under 30 seconds**.
+Most tools either give suggestions or rebuild the resume into a generic template. ResumeIQ takes a different approach: it extracts the structure and styling of the uploaded DOCX file, rewrites the content using Claude AI, and reconstructs the document with the original visual identity intact.
 
----
-
-## The Problem This Solves
-
-After conducting structured research, three pain points emerged consistently:
-
-| Pain Point | Finding |
-|---|---|
-| ATS filters block qualified candidates | 99.7% of Fortune 500 recruiters use keyword filters before any human review |
-| Tools give suggestions, not solutions | Users spend hours manually rewriting based on generic advice |
-| Every "fix" destroys the user's design | All 6 major competitors (Jobscan, Enhancv, Reztune, Kickresume, SkillSyncer, ResumeWorded) replace the user's resume with a generic template |
-
-ResumeIQ addresses all three simultaneously.
+The goal is simple: improve ATS alignment without sacrificing personal branding.
 
 ---
 
-## What Makes It Different — Competitor Gap Matrix
+## Why ResumeIQ Exists
+
+Job seekers often face the same three problems:
+
+1. ATS filters reject strong candidates before a human even sees the resume.
+2. Existing tools usually stop at advice instead of doing the work.
+3. Manual fixes or template-based tools often destroy layout, styling, and identity.
+
+ResumeIQ was built to solve all three in one flow.
+
+---
+
+## What Makes It Different
 
 | Platform | Auto-fixes content | Score targeting | Preserves original design |
 |---|:---:|:---:|:---:|
@@ -62,106 +68,73 @@ ResumeIQ addresses all three simultaneously.
 
 ---
 
+## Core Product Flow
+
+### 1. Upload and queue
+A user uploads a resume and job description. The backend validates file type, file size, and quota, then stores the file securely and creates a processing job.
+
+### 2. Extract design DNA
+The Python engine reads the DOCX structure directly and captures styling details such as:
+- font family and size
+- spacing and margins
+- paragraph-level formatting
+- run-level styling
+- section structure and order
+
+This allows the rewritten content to be re-applied without flattening the original design.
+
+### 3. Score against the job description
+The system evaluates the resume using a multi-factor ATS scoring model, including:
+- keyword overlap
+- section completeness
+- quantification quality
+- action verb strength
+- length compliance
+
+It also identifies the most relevant missing keywords from the job description.
+
+### 4. Rewrite with an ethics guard
+Claude AI rewrites the content using strict rules:
+- do not invent experience
+- do not fabricate metrics
+- do not claim skills that are not supported
+- only strengthen wording where it remains truthful
+
+### 5. Reconstruct the document
+The rewritten content is merged back into the original resume structure while preserving formatting as closely as possible.
+
+### 6. Deliver the final output
+The improved document is scored again, stored, and made available for download.
+
+---
+
 ## System Architecture
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────┐
 │                         USER BROWSER                            │
 │                          Next.js 14                             │
 └───────────────────────────┬─────────────────────────────────────┘
-                            │  HTTPS + JWT Bearer Token
+                            │ HTTPS + JWT
 ┌───────────────────────────▼─────────────────────────────────────┐
 │                  Spring Boot API Gateway                        │
 │                                                                 │
-│  • JWT authentication (Spring Security + BCrypt)                │
-│  • Bucket4j rate limiting (3 req/day free, 50/day pro)          │
-│  • Per-user monthly quota enforcement                           │
-│  • Razorpay payment webhook handling                            │
-│  • Flyway-managed PostgreSQL schema migrations                  │
-│  • Python Engine (internal only)                                │
+│  • JWT authentication                                           │
+│  • Bucket4j rate limiting                                       │
+│  • Monthly quota enforcement                                    │
+│  • Razorpay webhook handling                                    │
+│  • Flyway-managed PostgreSQL migrations                         │
+│  • Internal Python engine trigger                               │
 └──────────┬──────────────────────────────┬───────────────────────┘
-           │  Shared-Secret Internal HTTP  │  JPA / Flyway
-           │  (engine never public-facing) │
+           │ Internal HTTP                 │ JPA / Flyway
 ┌──────────▼───────────────┐   ┌───────────▼──────────────────────┐
-│  Python FastAPI Engine   │   │       PostgreSQL  ·  Docker      │
-│      (internal only)     │   │                                  │
-│                          │   │                                  │
-│  • DOCX XML parser       │   │  Supabase Storage:               │
-│  • Design DNA extractor  │   │  • Encrypted DOCX uploads        │
-│  • 5-dim ATS scorer      │   │  • Tailored DOCX outputs         │
-│  • Claude Sonnet 4.6     │   │  • Signed URL downloads          │
-│  • Ethics guard          │   │                                  │
-│  • DOCX reconstructor    │   └──────────────────────────────────┘
-│  • Change log generator  │   
+│   Python FastAPI Engine  │   │        PostgreSQL               │
+│     (internal only)      │   │                                  │
+│                          │   │  Supabase Storage:               │
+│  • DOCX XML parser       │   │  • encrypted uploads            │
+│  • Design DNA extractor  │   │  • tailored outputs             │
+│  • ATS scoring engine    │   │  • signed downloads             │
+│  • Claude AI rewrite     │   │                                  │
+│  • Ethics guard          │   └──────────────────────────────────┘
+│  • DOCX reconstructor    │
 └──────────────────────────┘
-```
-
-> The Python engine is **never publicly exposed**. It only accepts requests from the Spring Boot gateway via an internal Docker network secured by a shared secret header.
-
----
-
-## How It Works — The Processing Pipeline
-
-### Step 1 — Upload & Queue
-User uploads a DOCX/PDF and pastes a job description. Spring Boot validates the file (type, size, quota), stores it to Supabase Storage, creates a `tailoring_jobs` record with `QUEUED` status, and asynchronously triggers the Python engine. The frontend polls `/api/resume/job/{id}` every 3 seconds.
-
-### Step 2 — Design DNA Extraction *(the core innovation)*
-The Python engine opens the DOCX and reads the raw XML to extract every design property before touching any content:
-- Font family and size per paragraph style
-- Colour RGB values per text run
-- Spacing, margins, and layout structure
-- Section mappings (summary, experience, skills, education)
-
-This "design DNA" is stored in memory and applied back after rewriting.
-
-### Step 3 — Proprietary ATS Scoring
-A 5-dimension weighted scoring model calculates the current ATS score:
-
-| Dimension | Weight | What it measures |
-|---|---|---|
-| Keyword match | 40% | Overlap between resume keywords and JD keywords (including bigrams) |
-| Section structure | 20% | Presence of required and bonus sections |
-| Quantification | 18% | Numbers, percentages, dollar amounts, metrics in bullets |
-| Action verbs | 12% | Strong opening verbs (led, built, engineered, scaled, etc.) |
-| Length compliance | 10% | Word count within the 400–800 ideal range |
-
-The scorer also identifies the top 15 missing keywords from the job description, ranked by length and specificity.
-
-### Step 4 — Claude AI Rewrite with Ethics Guard
-The engine calls Claude Sonnet 4.6 with a structured prompt containing:
-- Current resume content by section
-- Job description (first 2,000 characters)
-- Top 12 missing keywords
-- Current score and target score
-- Strict ethics rules: *never invent skills, never fabricate metrics, only add keywords that can be honestly applied*
-
-Claude returns structured JSON containing rewritten sections, a change log entry for every modification, and an ethics flag list for any keyword it could not honestly incorporate.
-
-### Step 5 — Design Restoration
-The `reconstructor` module injects new content back into the original DOCX structure paragraph by paragraph, preserving all run-level formatting. The design DNA is then re-applied across the full document.
-
-### Step 6 — Score Verification & Delivery
-The output DOCX is re-scored to verify improvement. Both the input and output are stored in Supabase Storage. The Spring Boot gateway is notified via internal callback, updates the job record to `COMPLETED`, and the user can download the tailored resume immediately.
-
----
-
-## Contact & Links
-
-> **Source code is private.** Available upon request for verified recruiters and hiring teams.
-
-| | |
-|---|---|
-| 📧 Email | tanishpophale@gmail.com |
-| 💼 LinkedIn | [linkedin.com/in/tanish-pophale](https://www.linkedin.com/in/tanish-pophale/) |
-| 🐙 GitHub | [github.com/tanishpophale53](https://github.com/tanishpophale53) |
-| 🌐 Live demo | [ResumeIQ Product Demo Link](https://drive.google.com/file/d/1fq2r2PkiQSCwST2996xKCAV3Oe2Mhm84/view?usp=sharing) |
-
----
-
-<div align="center">
-
-**Fully Dockerised · Production-ready**
-
-*Java · Python · TypeScript · AI · Docker · PostgreSQL · Supabase · Razorpay*
-
-</div>
