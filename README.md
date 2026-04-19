@@ -27,6 +27,20 @@
 
 ---
 
+<div>
+  
+## 🎥 See ResumeIQ in Action
+
+<p>
+  <a href="https://drive.google.com/file/d/1fq2r2PkiQSCwST2996xKCAV3Oe2Mhm84/view?usp=sharing" target="_blank">
+    <strong>▶ Watch the product demo</strong>
+  </a>
+</p>
+
+</div>
+
+---
+
 ## What is ResumeIQ?
 
 ResumeIQ is a production-ready, full-stack AI SaaS that solves a problem **no existing tool has solved** — automatically tailoring a user's resume for ATS systems **while preserving their original design completely intact**.
@@ -156,21 +170,4 @@ The output DOCX is re-scored to verify improvement. Both the input and output ar
 
 ---
 
-<div align="center">
 
-**Fully Dockerised · Production-ready**
-
-
-## 🎥 See ResumeIQ in Action
-
-<p>
-  <a href="https://your-demo-link-here.com" target="_blank">
-    <strong>▶ Watch the product demo</strong>
-  </a>
-  &nbsp;•&nbsp;
-  <a href="[https://drive.google.com/file/d/1fq2r2PkiQSCwST2996xKCAV3Oe2Mhm84/view?usp=sharing](https://drive.google.com/file/d/1fq2r2PkiQSCwST2996xKCAV3Oe2Mhm84/view?usp=sharing)" target="_blank">
-    View full demo
-  </a>
-</p>
-
-</div>
