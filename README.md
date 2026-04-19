@@ -145,53 +145,6 @@ The output DOCX is re-scored to verify improvement. Both the input and output ar
 
 ---
 
-## Tech Stack — Decisions & Rationale
-
-### Spring Boot (Java 21) — API Gateway
-Chosen for the gateway layer because Spring Security + JWT provides battle-tested stateless authentication, Spring Boot Actuator gives production health endpoints out of the box, and Bucket4j integrates cleanly for per-user rate limiting. Flyway manages all schema migrations, ensuring zero-downtime deployments at any scale.
-
-### Python FastAPI — Processing Engine
-Python was non-negotiable for the processing engine. `python-docx` provides direct DOCX XML access at a level no Java library matches — essential for the design preservation feature. The Anthropic Python SDK is the most mature Claude integration available. FastAPI's async support enables efficient concurrent processing.
-
-### Next.js 14 — Frontend
-App Router architecture enables server components for performance, the proxy rewrite config eliminates CORS complexity in development, and the Tailwind + DM Sans + Bebas Neue design system produces a professional dark-theme UI.
-
-### Claude Sonnet 4.6
-Selected over GPT-4o for its superior instruction-following on constrained JSON output tasks, stronger adherence to the ethics guard rules (no hallucinated skills), and cost-effective pricing at $3/$15 per million input/output tokens. With prompt caching on the system prompt, effective cost per tailoring is approximately ₹1.95.
-
-### PostgreSQL + Supabase
-PostgreSQL provides the transactional guarantees needed for quota enforcement (race condition safety on decrement operations). Supabase provides free-tier hosted PostgreSQL for development, a Storage layer for encrypted DOCX files with signed URL downloads, and Row-Level Security for multi-tenant data isolation.
-
-### Docker Compose
-Three-service orchestration (Spring Boot + Python engine + PostgreSQL) with a single `docker-compose up --build` command. Internal Docker network ensures the Python engine is never exposed on any host port. Health checks on all services prevent race conditions during startup.
-
----
-
-
-## Business Model
-
-| Plan | Price | Tailorings | Key Features |
-|---|---|---|---|
-| Free | ₹0/month | 1/month | DOCX & PDF, score + change log, design preservation |
-| Pro | ₹799/month | Unlimited | Everything + version history, priority processing (<15s) |
-
-**Unit economics:** A Pro user doing 15 tailorings/month costs approximately ₹29 in Claude API fees against ₹799 revenue — ~96% gross margin on AI costs alone.
-
-**Payments:** Razorpay for India (UPI, cards, net banking) + Stripe for international users.
-
-
-## Engineering Decisions Worth Noting
-
-**Why the Python engine is internal-only:** Resume files contain sensitive PII. Exposing an AI processing endpoint directly to the internet creates both security and prompt injection risks. All requests must pass through the Spring Boot gateway, which validates authentication, enforces quotas, and verifies file types before the engine ever receives data.
-
-**Why Flyway instead of JPA ddl-auto:** `ddl-auto: create` or `update` is appropriate for tutorials, not production systems. Flyway provides versioned, auditable, reversible schema changes — critical when user data is involved and zero-downtime deployments are required.
-
-**Why a shared-secret mesh instead of mTLS:** At MVP scale, a shared secret in the Docker internal network provides sufficient security without the operational overhead of certificate management. The service mesh uses the secret for all internal callbacks, and the Python engine rejects any request without it.
-
-**Why the score slider is not auto-submit:** Users on the free tier have one tailoring per month. Auto-triggering a tailoring when the slider moves would burn their quota without explicit consent. The submit button only activates when all three inputs (file, JD, score) are complete and the user deliberately clicks.
-
----
-
 ## Contact & Links
 
 > **Source code is private.** Available upon request for verified recruiters and hiring teams.
