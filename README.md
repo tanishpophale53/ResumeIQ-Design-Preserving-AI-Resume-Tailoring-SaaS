@@ -192,20 +192,6 @@ Three-service orchestration (Spring Boot + Python engine + PostgreSQL) with a si
 
 **Payments:** Razorpay for India (UPI, cards, net banking) + Stripe for international users.
 
----
-
-## Phase 1 Validation Summary
-
-Before writing a single line of code, 50 structured user interviews were conducted over 5 weeks across four channels (Reddit, LinkedIn, college placement cells, and professional network). Key findings:
-
-- **78%** described ATS optimisation as a significant blocker in their job search
-- **62%** indicated willingness to pay ₹599+ per month for automated tailoring
-- **38/50** described their resume design as a core part of their professional identity
-- **All 6** major competitors were tested hands-on — none preserve original design
-
-This validation informed every product decision: DOCX-first (not PDF), the score slider UX, the ethics guard, and the freemium pricing structure.
-
----
 
 ## Engineering Decisions Worth Noting
 
@@ -221,7 +207,7 @@ This validation informed every product decision: DOCX-first (not PDF), the score
 
 ## Contact & Links
 
-> **Source code available upon request** for verified recruiters and hiring teams.
+> **Source code is private.** Available upon request for verified recruiters and hiring teams.
 
 | | |
 |---|---|
@@ -238,10 +224,4 @@ This validation informed every product decision: DOCX-first (not PDF), the score
 
 *Java · Python · TypeScript · AI · Docker · PostgreSQL · Supabase · Razorpay*
 
-<br/>
-
-> 🔒 **Source code is private.** Available upon request for verified recruiters and hiring teams.
-> Contact: [tanishpophale@gmail.com](mailto:tanishpophale@gmail.com) · [LinkedIn]([https://www.linkedin.com/in/tanish-pophale/](https://www.linkedin.com/in/tanish-pophale/))
-
-<br/>
 </div>
