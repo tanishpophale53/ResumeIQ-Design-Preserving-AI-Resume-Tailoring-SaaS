@@ -2,20 +2,20 @@
 
 # ResumeIQ
 
-### AI resume tailoring that rewrites your content for ATS — without changing your design.
+### Rewrite resumes for ATS — while preserving the original design.
 
 <p>
   <a href="YOUR_DEMO_URL" target="_blank">
-    <img src="YOUR_THUMBNAIL_URL" alt="ResumeIQ Demo" width="92%" />
+    <img src="YOUR_THUMBNAIL_URL" alt="ResumeIQ Demo Preview" width="92%" />
   </a>
 </p>
 
 <p>
   <a href="YOUR_DEMO_URL" target="_blank">
-    <img src="https://img.shields.io/badge/Watch%20Live%20Demo-Click%20Here-111827?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch Live Demo" />
+    <img src="https://img.shields.io/badge/Watch%20Live%20Demo-Open%20Now-111827?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch Live Demo" />
   </a>
   <a href="YOUR_DEMO_URL" target="_blank">
-    <img src="https://img.shields.io/badge/Open%20Product%20Demo-View%20Now-2563EB?style=for-the-badge&logo=google-drive&logoColor=white" alt="Open Product Demo" />
+    <img src="https://img.shields.io/badge/Product%20Demo-View%20Walkthrough-2563EB?style=for-the-badge&logo=google-drive&logoColor=white" alt="Product Demo" />
   </a>
 </p>
 
@@ -23,92 +23,94 @@
   <img src="https://img.shields.io/badge/Spring%20Boot-3.2.5-6DB33F?style=flat-square&logo=springboot&logoColor=white" />
   <img src="https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white" />
   <img src="https://img.shields.io/badge/Next.js-14-000000?style=flat-square&logo=nextdotjs&logoColor=white" />
-  <img src="https://img.shields.io/badge/Claude_Sonnet_4.6-AI_Engine-CC785C?style=flat-square" />
+  <img src="https://img.shields.io/badge/Claude%20Sonnet%204.6-AI%20Engine-CC785C?style=flat-square" />
   <img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white" />
   <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white" />
-  <img src="https://img.shields.io/badge/Supabase-Storage-3ECF8E?style=flat-square&logo=supabase&logoColor=white" />
 </p>
 
 </div>
 
 ---
 
-## What is ResumeIQ?
+## Why ResumeIQ
 
-ResumeIQ is a production-ready AI SaaS platform that tailors resumes for ATS systems while preserving the original document design.
+Most resume tools stop at suggestions.  
+Most rewrite tools destroy formatting.
 
-Most tools either give suggestions or rebuild the resume into a generic template. ResumeIQ takes a different approach: it extracts the structure and styling of the uploaded DOCX file, rewrites the content using Claude AI, and reconstructs the document with the original visual identity intact.
+**ResumeIQ does both jobs properly.**
 
-The goal is simple: improve ATS alignment without sacrificing personal branding.
-
----
-
-## Why ResumeIQ Exists
-
-Job seekers often face the same three problems:
-
-1. ATS filters reject strong candidates before a human even sees the resume.
-2. Existing tools usually stop at advice instead of doing the work.
-3. Manual fixes or template-based tools often destroy layout, styling, and identity.
-
-ResumeIQ was built to solve all three in one flow.
+It tailors resume content for ATS compatibility while preserving the original visual identity of the document. The result is a cleaner, stronger, job-ready resume without forcing users into a generic template.
 
 ---
 
-## What Makes It Different
+## What It Does
 
-| Platform | Auto-fixes content | Score targeting | Preserves original design |
-|---|:---:|:---:|:---:|
-| Jobscan | ✗ | ✗ | ✗ |
-| Enhancv | ✓ | ✗ | ✗ |
-| Reztune | ✓ | ✗ | ✗ |
-| Kickresume | ✗ | ✗ | ✗ |
-| SkillSyncer | Partial | ✗ | ✗ |
-| **ResumeIQ** | **✓** | **✓** | **✓** |
+ResumeIQ is a production-ready AI SaaS that:
 
----
-
-## Core Product Flow
-
-### 1. Upload and queue
-A user uploads a resume and job description. The backend validates file type, file size, and quota, then stores the file securely and creates a processing job.
-
-### 2. Extract design DNA
-The Python engine reads the DOCX structure directly and captures styling details such as:
-- font family and size
-- spacing and margins
-- paragraph-level formatting
-- run-level styling
-- section structure and order
-
-This allows the rewritten content to be re-applied without flattening the original design.
-
-### 3. Score against the job description
-The system evaluates the resume using a multi-factor ATS scoring model, including:
-- keyword overlap
-- section completeness
-- quantification quality
-- action verb strength
-- length compliance
-
-It also identifies the most relevant missing keywords from the job description.
-
-### 4. Rewrite with an ethics guard
-Claude AI rewrites the content using strict rules:
-- do not invent experience
-- do not fabricate metrics
-- do not claim skills that are not supported
-- only strengthen wording where it remains truthful
-
-### 5. Reconstruct the document
-The rewritten content is merged back into the original resume structure while preserving formatting as closely as possible.
-
-### 6. Deliver the final output
-The improved document is scored again, stored, and made available for download.
+- analyzes a resume against a job description
+- identifies missing keywords and structural gaps
+- rewrites content using AI with strict ethics rules
+- reconstructs the document while preserving layout and styling
+- verifies the improvement with a scoring engine
+- delivers a tailored DOCX output in a streamlined flow
 
 ---
 
-## System Architecture
+## Product Highlights
+
+### Design-preserving rewrite engine
+ResumeIQ extracts document styling before modifying content, so the final output keeps the original brand and layout intact.
+
+### ATS-aware content optimization
+The platform rewrites bullets and section content around relevance, clarity, action verbs, and keyword alignment.
+
+### Honest AI guardrails
+The engine is designed to improve wording without inventing experience, metrics, or qualifications.
+
+### End-to-end workflow
+From upload to final download, the entire process is automated and production-oriented.
+
+---
+
+## Features
+
+| Feature | What it delivers |
+|---|---|
+| **Design DNA extraction** | Captures document structure, spacing, fonts, and formatting before rewriting |
+| **ATS scoring engine** | Evaluates keyword match, structure, quantification, action verbs, and length |
+| **AI rewrite pipeline** | Rewrites resume content section by section using structured prompts |
+| **Ethics guard** | Prevents fabricated skills, false claims, and unrealistic metrics |
+| **DOCX reconstruction** | Rebuilds the final document while preserving the original design |
+| **Job gap analysis** | Detects missing keywords and highlights priority improvements |
+| **Secure file handling** | Supports controlled storage, signed access, and private processing |
+| **Quota and rate control** | Enforces daily usage limits and request throttling |
+| **Async job flow** | Handles upload, processing, polling, and delivery cleanly |
+
+---
+
+## How It Works
+
+### 1. Upload
+The user uploads a resume and a job description.
+
+### 2. Analyze
+The backend validates the file, stores it securely, and creates a processing job.
+
+### 3. Extract
+The Python engine reads the DOCX structure and captures the styling data.
+
+### 4. Rewrite
+Claude AI rewrites the resume content with strict rules to maintain truthfulness.
+
+### 5. Rebuild
+The system reconstructs the document using the original layout and formatting.
+
+### 6. Deliver
+The tailored resume is rescored, saved, and made available for download.
+
+---
+
+## Architecture
 
 ```text
 ┌─────────────────────────────────────────────────────────────────┐
@@ -128,7 +130,7 @@ The improved document is scored again, stored, and made available for download.
 └──────────┬──────────────────────────────┬───────────────────────┘
            │ Internal HTTP                 │ JPA / Flyway
 ┌──────────▼───────────────┐   ┌───────────▼──────────────────────┐
-│   Python FastAPI Engine  │   │        PostgreSQL               │
+│   Python FastAPI Engine  │   │            PostgreSQL            │
 │     (internal only)      │   │                                  │
 │                          │   │  Supabase Storage:               │
 │  • DOCX XML parser       │   │  • encrypted uploads            │
