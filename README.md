@@ -163,27 +163,14 @@ The output DOCX is re-scored to verify improvement. Both the input and output ar
 
 ## 🎥 See ResumeIQ in Action
 
-<p align="center">
+<p>
   <a href="https://your-demo-link-here.com" target="_blank">
-    <img
-      src="https://your-thumbnail-image-link-here.com/resumeiq-demo-cover.png"
-      alt="ResumeIQ Demo Preview"
-      width="92%"
-      style="border-radius: 12px;"
-    />
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://your-demo-link-here.com" target="_blank">
-    <strong>▶ Watch the 60-second product demo</strong>
+    <strong>▶ Watch the product demo</strong>
   </a>
   &nbsp;•&nbsp;
-  <a href="https://your-video-file-or-drive-link-here.com" target="_blank">
+  <a href="[https://drive.google.com/file/d/1fq2r2PkiQSCwST2996xKCAV3Oe2Mhm84/view?usp=sharing](https://drive.google.com/file/d/1fq2r2PkiQSCwST2996xKCAV3Oe2Mhm84/view?usp=sharing)" target="_blank">
     View full demo
   </a>
 </p>
-
-*Java · Python · TypeScript · AI · Docker · PostgreSQL · Supabase · Razorpay*
 
 </div>
