@@ -23,28 +23,21 @@
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://postgresql.org)
 [![Supabase](https://img.shields.io/badge/Supabase-Storage-3ECF8E?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com)
 
-<br/>
-
-> 🔒 **Source code is private.** Available upon request for verified recruiters and hiring teams.
-> Contact: [your.email@gmail.com](mailto:tanishpophale@gmail.com) · [LinkedIn]([https://linkedin.com/in/yourprofile](https://www.linkedin.com/in/tanish-pophale/))
-
-<br/>
-
 </div>
 
 ---
 
 ## What is ResumeIQ?
 
-ResumeIQ is a production-ready, full-stack AI SaaS that solves a problem **no existing tool has solved** — automatically tailoring a user's resume for ATS systems while preserving their original design completely intact.
+ResumeIQ is a production-ready, full-stack AI SaaS that solves a problem **no existing tool has solved** — automatically tailoring a user's resume for ATS systems **while preserving their original design completely intact**.
 
-Every existing tool either gives suggestions (and leaves the work to the user) or rewrites the resume into a generic template (destroying the user's personal brand). ResumeIQ does neither. It extracts the design DNA from the DOCX file, rewrites the content using Claude AI, and reconstructs the document with 100% visual fidelity — in under 30 seconds.
+Every existing tool either gives suggestions (and leaves the work to the user) or rewrites the resume into a generic template (destroying the user's personal brand). ResumeIQ does neither. It extracts the design DNA from the DOCX file, rewrites the content using Claude AI, and reconstructs the document with 100% visual fidelity — in **under 30 seconds**.
 
 ---
 
 ## The Problem This Solves
 
-After conducting **50 structured user interviews** during Phase 1 validation, three pain points emerged consistently:
+After conducting structured research, three pain points emerged consistently:
 
 | Pain Point | Finding |
 |---|---|
@@ -66,8 +59,6 @@ ResumeIQ addresses all three simultaneously.
 | Kickresume | ✗ | ✗ | ✗ |
 | SkillSyncer | Partial | ✗ | ✗ |
 | **ResumeIQ** | **✓** | **✓** | **✓** |
-
-**ResumeIQ is the only platform that does all three.** This gap was confirmed through hands-on testing of all 6 competitors across 80+ hours of real-world usage.
 
 ---
 
@@ -100,7 +91,7 @@ ResumeIQ addresses all three simultaneously.
 │  • Per-user monthly quota enforcement                            │
 │  • Razorpay payment webhook handling                             │
 │  • Flyway-managed PostgreSQL schema migrations                   │
-│  • Routes /api/resume/** → Python Engine (internal only)        │
+│  • Python Engine (internal only)        │
 └──────────┬──────────────────────────────┬───────────────────────┘
            │  Shared-Secret Internal HTTP  │  JPA / Flyway
            │  (engine never public-facing) │
@@ -189,115 +180,6 @@ Three-service orchestration (Spring Boot + Python engine + PostgreSQL) with a si
 
 ---
 
-## Database Schema
-
-```sql
-users              — email, password_hash, plan (FREE/PRO/TEAM), monthly_quota
-tailoring_jobs     — resume_storage_key, job_description, target_score, status,
-                     original_score, final_score, output_storage_key
-change_log_entries — job_id, section, change_type, original_text, new_text,
-                     reason, confidence
-subscriptions      — user_id, plan, status, razorpay_subscription_id,
-                     current_period_start, current_period_end
-```
-
-All schema changes are versioned Flyway migrations (`V1__init_schema.sql`, `V2__...`). The application never uses `ddl-auto: create` or `update` — schema is always managed explicitly.
-
----
-
-## API Endpoints
-
-### Public (no auth required)
-```
-POST /api/auth/register     — create account
-POST /api/auth/login        — returns JWT token
-POST /api/payments/webhook  — Razorpay webhook (signature verified)
-GET  /actuator/health       — Docker health check
-```
-
-### Protected (JWT Bearer token required)
-```
-POST /api/resume/upload          — upload DOCX/PDF + JD + target score
-GET  /api/resume/job/{jobId}     — poll job status (QUEUED/PROCESSING/COMPLETED/FAILED)
-GET  /api/resume/versions        — user's tailoring history
-```
-
-### Internal only (shared secret, not public-facing)
-```
-POST /internal/jobs/{jobId}/update  — Python engine callback on job completion
-```
-
----
-
-## Running Locally
-
-**Prerequisites:** Docker Desktop, an Anthropic API key
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/yourusername/resumeiq-private
-cd resumeiq-private
-
-# 2. Set up environment variables
-cp .env.example .env
-# Edit .env — add ANTHROPIC_API_KEY and generate JWT_SECRET
-
-# 3. Start everything with one command
-docker-compose up --build
-
-# Services start at:
-# → Next.js frontend   http://localhost:3000
-# → Spring Boot API    http://localhost:8080
-# → Python engine      http://localhost:8000 (internal, health check only)
-# → PostgreSQL         localhost:5432
-```
-
-Flyway automatically creates all database tables on first Spring Boot startup.
-
----
-
-## Project Structure
-
-```
-resumeiq/
-│
-├── resumeiq-gateway/              ← Spring Boot (Java 21)
-│   ├── src/main/java/com/resumeiq/gateway/
-│   │   ├── config/               — Security, CORS, ApplicationConfig
-│   │   ├── controller/           — AuthController, ResumeController, InternalController
-│   │   ├── dto/                  — Request/Response DTOs
-│   │   ├── entity/               — User, TailoringJob (JPA entities)
-│   │   ├── exception/            — GlobalExceptionHandler, custom exceptions
-│   │   ├── repository/           — UserRepository, TailoringJobRepository
-│   │   ├── security/             — JwtService, JwtAuthFilter
-│   │   └── service/              — AuthService, ResumeService
-│   └── src/main/resources/
-│       ├── application.yml       — all config, env vars
-│       └── db/migration/         — Flyway SQL migrations
-│
-├── resumeiq-engine/               ← Python 3.11 (FastAPI)
-│   └── app/
-│       ├── api/routes.py         — FastAPI endpoints + gateway callback
-│       ├── config.py             — pydantic-settings configuration
-│       ├── core/scorer.py        — 5-dimension ATS scoring engine
-│       ├── models/schemas.py     — Pydantic request/response models
-│       └── services/
-│           ├── extractor.py      — DOCX content + design DNA extraction
-│           ├── rewriter.py       — Claude AI integration + ethics guard
-│           └── reconstructor.py  — Design-preserving DOCX reconstruction
-│
-├── resumeiq-frontend/             ← Next.js 14 (TypeScript)
-│   └── src/
-│       ├── app/                  — page.tsx, login, register, dashboard
-│       ├── components/           — DropZone, ScoreSlider, ProcessingOverlay, ResultsPanel
-│       ├── hooks/usePollJob.ts   — 3-second polling hook
-│       ├── lib/api.ts            — axios client with JWT injection
-│       └── types/index.ts        — shared TypeScript types
-│
-└── docker-compose.yml             ← one-command full-stack deployment
-```
-
----
 
 ## Business Model
 
@@ -344,16 +226,22 @@ This validation informed every product decision: DOCX-first (not PDF), the score
 | | |
 |---|---|
 | 📧 Email | tanishpophale@gmail.com |
-| 💼 LinkedIn | [linkedin.com/in/yourprofile](https://www.linkedin.com/in/tanish-pophale/) |
-| 🐙 GitHub | [github.com/yourusername](https://github.com/tanishpophale53) |
-| 🌐 Live demo | [resumeiq.app *(coming soon)*](https://drive.google.com/file/d/1fq2r2PkiQSCwST2996xKCAV3Oe2Mhm84/view?usp=sharing) |
+| 💼 LinkedIn | [linkedin.com/in/tanish-pophale](https://www.linkedin.com/in/tanish-pophale/) |
+| 🐙 GitHub | [github.com/tanishpophale53](https://github.com/tanishpophale53) |
+| 🌐 Live demo | [ResumeIQ Product Demo Link](https://drive.google.com/file/d/1fq2r2PkiQSCwST2996xKCAV3Oe2Mhm84/view?usp=sharing) |
 
 ---
 
 <div align="center">
 
-**Built solo · Validated with 50 users · Fully Dockerised · Production-ready**
+**Fully Dockerised · Production-ready**
 
 *Java · Python · TypeScript · AI · Docker · PostgreSQL · Supabase · Razorpay*
 
+<br/>
+
+> 🔒 **Source code is private.** Available upon request for verified recruiters and hiring teams.
+> Contact: [tanishpophale@gmail.com](mailto:tanishpophale@gmail.com) · [LinkedIn]([https://www.linkedin.com/in/tanish-pophale/](https://www.linkedin.com/in/tanish-pophale/))
+
+<br/>
 </div>
