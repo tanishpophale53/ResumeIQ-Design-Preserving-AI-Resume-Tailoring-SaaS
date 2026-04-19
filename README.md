@@ -26,7 +26,7 @@
 <br/>
 
 > 🔒 **Source code is private.** Available upon request for verified recruiters and hiring teams.
-> Contact: [your.email@gmail.com](mailto:your.email@gmail.com) · [LinkedIn](https://linkedin.com/in/yourprofile)
+> Contact: [your.email@gmail.com](mailto:tanishpophale@gmail.com) · [LinkedIn]([https://linkedin.com/in/yourprofile](https://www.linkedin.com/in/tanish-pophale/))
 
 <br/>
 
@@ -343,10 +343,10 @@ This validation informed every product decision: DOCX-first (not PDF), the score
 
 | | |
 |---|---|
-| 📧 Email | your.email@gmail.com |
-| 💼 LinkedIn | linkedin.com/in/yourprofile |
-| 🐙 GitHub | github.com/yourusername |
-| 🌐 Live demo | resumeiq.app *(coming soon)* |
+| 📧 Email | tanishpophale@gmail.com |
+| 💼 LinkedIn | [linkedin.com/in/yourprofile](https://www.linkedin.com/in/tanish-pophale/) |
+| 🐙 GitHub | [github.com/yourusername](https://github.com/tanishpophale53) |
+| 🌐 Live demo | [resumeiq.app *(coming soon)*](https://drive.google.com/file/d/1fq2r2PkiQSCwST2996xKCAV3Oe2Mhm84/view?usp=sharing) |
 
 ---
 
