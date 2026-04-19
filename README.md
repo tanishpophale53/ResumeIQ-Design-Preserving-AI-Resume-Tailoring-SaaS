@@ -62,50 +62,37 @@ ResumeIQ addresses all three simultaneously.
 
 ---
 
-## Key Metrics
-
-```
-+22 pts     Average ATS score improvement per tailoring
-< 30 sec    End-to-end processing time per resume
-100%        Design fidelity preserved across all processed DOCX files
- 50         User interviews conducted during Phase 1 market validation
-  6         Major competitors audited — none offer all 3 differentiators
-  3         Independent microservices — one Docker Compose command to run all
-```
-
----
-
 ## System Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                         USER BROWSER                            │
-│                    Next.js 14  ·  :3000                         │
+│                          Next.js 14                             │
 └───────────────────────────┬─────────────────────────────────────┘
                             │  HTTPS + JWT Bearer Token
 ┌───────────────────────────▼─────────────────────────────────────┐
-│                  Spring Boot API Gateway  ·  :8080               │
-│                                                                  │
-│  • JWT authentication (Spring Security + BCrypt)                 │
+│                  Spring Boot API Gateway                        │
+│                                                                 │
+│  • JWT authentication (Spring Security + BCrypt)                │
 │  • Bucket4j rate limiting (3 req/day free, 50/day pro)          │
-│  • Per-user monthly quota enforcement                            │
-│  • Razorpay payment webhook handling                             │
-│  • Flyway-managed PostgreSQL schema migrations                   │
-│  • Python Engine (internal only)        │
+│  • Per-user monthly quota enforcement                           │
+│  • Razorpay payment webhook handling                            │
+│  • Flyway-managed PostgreSQL schema migrations                  │
+│  • Python Engine (internal only)                                │
 └──────────┬──────────────────────────────┬───────────────────────┘
            │  Shared-Secret Internal HTTP  │  JPA / Flyway
            │  (engine never public-facing) │
 ┌──────────▼───────────────┐   ┌───────────▼──────────────────────┐
-│  Python FastAPI Engine   │   │  PostgreSQL  ·  Docker  ·  :5432  │
-│  :8000 (internal only)   │   │                                   │
-│                          │   │  Tables: users, tailoring_jobs,   │
-│  • DOCX XML parser       │   │  change_log_entries, subscriptions│
-│  • Design DNA extractor  │   │                                   │
-│  • 5-dim ATS scorer      │   │  Supabase Storage:                │
-│  • Claude Sonnet 4.6     │   │  • Encrypted DOCX uploads         │
-│  • Ethics guard          │   │  • Tailored DOCX outputs          │
-│  • DOCX reconstructor    │   │  • Signed URL downloads           │
-│  • Change log generator  │   └───────────────────────────────────┘
+│  Python FastAPI Engine   │   │       PostgreSQL  ·  Docker      │
+│      (internal only)     │   │                                  │
+│                          │   │                                  │
+│  • DOCX XML parser       │   │  Supabase Storage:               │
+│  • Design DNA extractor  │   │  • Encrypted DOCX uploads        │
+│  • 5-dim ATS scorer      │   │  • Tailored DOCX outputs         │
+│  • Claude Sonnet 4.6     │   │  • Signed URL downloads          │
+│  • Ethics guard          │   │                                  │
+│  • DOCX reconstructor    │   └──────────────────────────────────┘
+│  • Change log generator  │   
 └──────────────────────────┘
 ```
 
@@ -151,7 +138,7 @@ The engine calls Claude Sonnet 4.6 with a structured prompt containing:
 Claude returns structured JSON containing rewritten sections, a change log entry for every modification, and an ethics flag list for any keyword it could not honestly incorporate.
 
 ### Step 5 — Design Restoration
-The `reconstructor.py` module injects new content back into the original DOCX structure paragraph by paragraph, preserving all run-level formatting. The design DNA is then re-applied across the full document.
+The `reconstructor` module injects new content back into the original DOCX structure paragraph by paragraph, preserving all run-level formatting. The design DNA is then re-applied across the full document.
 
 ### Step 6 — Score Verification & Delivery
 The output DOCX is re-scored to verify improvement. Both the input and output are stored in Supabase Storage. The Spring Boot gateway is notified via internal callback, updates the job record to `COMPLETED`, and the user can download the tailored resume immediately.
